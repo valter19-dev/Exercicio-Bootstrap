@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bootstrap Exercico</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <style>
+    * {
+      transition: all 0.3s ease-in-out;
+    }
+
+
+
+    /* Variáveis de cor personalizadas */
+    :root {
+      --bs-primary: #ff6f00;
+      /* Laranja */
+      --bs-secondary: #6c757d;
+      --bs-dark: #121212;
+      --bs-light: #f8f9fa;
+    }
+
+    /* Ajustes de dark mode */
+
+    body.bg-dark {
+      background-color: #121212 !important;
+      color: #eaeaea !important;
+    }
+
+    body.bg-dark .navbar {
+      background-color: #1f1f1f !important;
+    }
+
+
+    body.bg-dark .card {
+      background-color: #2c2c2c;
+      color: #fff;
+      border-color: #444;
+    }
+
+    body.bg-dark footer {
+      color: #bbb;
+    }
+
+    /*Transição suave para o modo escuro.*/
+
+    body {
+      background-color: #fff;
+      color: #000;
+      transition: background-color 0.5s ease, color 0.5s ease;
+    }
+
+    body.dark-mode {
+      background-color: #121212;
+      color: #f1f1f1;
+    }
+
+    /*Navbar com Fade + Hover animado*/
+
+    .navbar {
+      transition: background-color 0.4s ease;
+    }
+
+    .nav-link {
+      position: relative;
+      transition: color 0.3s;
+    }
+
+    .nav-link::after {
+      content: "";
+      position: absolute;
+      width: 0%;
+      height: 2px;
+      left: 0;
+      bottom: -4px;
+      background: currentColor;
+      transition: width 0.3s;
+    }
+
+    .nav-link:hover::after {
+      width: 100%;
+    }
+
+
+    /*Animação dos Cards*/
+    .card {
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-8px) scale(1.02);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+    }
+
+    /*Botões com efeito pulse ao passar o mouse*/
+    .btn {
+      transition: background-color 0.3s, transform 0.2s;
+    }
+
+    .btn:hover {
+      transform: scale(1.05);
+    }
+
+    .btn:active {
+      transform: scale(0.95);
+    }
+
+    /*Fade-in nos elementos ao carregar*/
+    .fade-in {
+      opacity: 0;
+      transform: translateY(20px);
+      animation: fadeIn 0.8s forwards;
+    }
+
+    @keyframes fadeIn {
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <!-- TODO: Navbar responsiva -->
+  <header class="mb-4">
+
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark border-bottom">
+      <div class="container">
+        <h1 class="navbar-brand">DEV solutions</h1>
+
+        <!--Botão do menu-->
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu"
+          aria-controls="menu" aria-expanded="false" aria-label="
+        Menu">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="menu">
+          <ul class="navbar-nav ms-auto">
+            <li class="nav-item"><a class="nav-link active" href="#">Inicio</a></li>
+            <li class="nav-item"><a class="nav-link" href="#sobre">Sobre</a></li>
+            <li class="nav-item"><a class="nav-link" href="#contato">Contato</a></li>
+            <!-- Dropdown adionado no navbar -->
+            <li class="nav-item dropdown">
+              <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown">Serviços</a>
+              <ul class="dropdown-menu">
+                <li><a class="dropdown-item" href="#">Web</a></li>
+                <li><a class="dropdown-item" href="#">Mobile</a></li>
+                <li><a class="dropdown-item" href="#">Consultoria</a></li>
+              </ul>
+            </li>
+            <li class="nav-item"><a class="nav-link" href="#contato">Contato</a></li>
+          </ul>
+          <!-- Botão Dark Mode adionado -->
+          <button id="toggleMode" class="btn btn-sm btn-outline-light ms-md-3">🌙</button>
+          </ul>
+        </div>
+      </div>
+    </nav>
+
+  </header>
+
+  <main class="container">
+    <!-- TODO: Grid com conteúdo principal -->
+    <div class="row g-4">
+      <div class=" col-md-8 order-md-1">
+        <h2>🚀 Bem-vindo à Dev solutions – Inovação em Tecnologia</h2>
+        <p>Na <strong>DEV solutions</strong>, acreditamos que cada ideia pode se transformar em uma solução digital de
+          impacto.
+          Desenvolvemos aplicativos mobile, plataformas web responsivas e sistemas sob medida, sempre utilizando as
+          tecnologias mais modernas.</p>
+        <ul>
+          <li>Atendemos pequenas e médias empresas</li>
+          <li>Criamos soluções rápidas, seguras e escaláveis</li>
+          <li>Reduzimos custos e aumentamos a produtividade</li>
+        </ul>
+      </div>
+      <!--Sidebar-->
+      <aside class="col-md-4 order-md-2 bg-secondary text-white p-3 rounded">
+        <h4> Sobre a DEV solutions</h4>
+        <ul class="list-unstyled">
+          <li>💻 Desenvolvimento Web e Mobile</li>
+          <li>⚡ Entregas ágeis</li>
+          <li>🔒 Segurança em primeiro lugar</li>
+          <li>🌍 Atuação em todo o Brasil</li>
+          <li>📞 Contato rápido</li>
+        </ul>
+      </aside>
+    </div>
+    <!-- TODO: Cards -->
+    <div class="row mb-4 mt-3 fade-in">
+      <div class="col-md-4">
+        <div class="card h-100">
+
+          <div class="card-body">
+            <h5 class="card-title">Desenvolvimento Web</h5>
+            <p class="card-text">Criamos sites e sistemas personalizados com design responsivo e alto desempenho.</p>
+            <a href="#" class="btn btn-primary">Saiba mais</a>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="card h-100">
+
+          <div class="card-body">
+            <h5 class="card-title">Aplicativos Mobile</h5>
+            <p class="card-text">Aplicativos híbridos e nativos para Android e iOS, integrados a APIs modernas.</p>
+            <a href="#" class="btn btn-primary">Saiba mais</a>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="card h-100">
+
+          <div class="card-body">
+            <h5 class="card-title">Aplicativos Mobile</h5>
+            <p class="card-text">Aplicativos híbridos e nativos para Android e iOS, integrados a APIs modernas.</p>
+            <a href="#" class="btn btn-primary">Ver Projetos</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!--  Cards seção de preços -->
+    <section class="row mb-5 fade-in">
+      <h2 class="text-center mb-4">💲 Seção de Preços</h2>
+      <div class="col-md-4">
+        <div class="card text-center h-100">
+          <div class="card-header">Básico</div>
+          <div class="card-body">
+            <h3 class="card-title">R$199/mês</h3>
+            <ul class="list-group mb-3">
+              <li class="list-group-item">Site institucional básico</li>
+              <li class="list-group-item">Hospedagem gratuita</li>
+              <li class="list-group-item">Suporte por e-mail</li>
+            </ul>
+            <a href="#" class="btn btn-outline-primary">Assinar</a>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="card text-center h-100 border-primary">
+          <div class="card-header bg-primary text-white">Pro</div>
+          <div class="card-body">
+            <h3 class="card-title">R$499/mês</h3>
+            <ul class="list-group mb-3">
+              <li class="list-group-item">Sistema web completo</li>
+              <li class="list-group-item">Integração com banco de dados</li>
+              <li class="list-group-item">Suporte via chat</li>
+            </ul>
+            <a href="#" class="btn btn-primary">Assinar</a>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="card text-center h-100">
+          <div class="card-header">Premium</div>
+          <div class="card-body">
+            <h3 class="card-title">R$999/mês</h3>
+            <ul class="list-group mb-3">
+              <li class="list-group-item">Web + App Mobile</li>
+              <li class="list-group-item">Dashboard administrativo</li>
+              <li class="list-group-item">Suporte 24h</li>
+            </ul>
+            <a href="#" class="btn btn-outline-primary">Assinar</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TODO: Formulário -->
+    <section id="Contato" class="mb-5">
+      <h2> Entre em Contato</h2>
+      <form id="formContato">
+        <div class="mb-3">
+          <label for="nome" class="form-label">Nome</label>
+          <input type="text" class="form-control" id="nome" placeholder="Digite seu nome" required>
+        </div>
+        <div class="mb-3">
+          <label for="email" class="form-label">E-mail</label>
+          <input type="email" class="form-control" id="email" placeholder="seu@email.com" required>
+        </div>
+        <div class="mb-3">
+          <label for="mensagem" class="form-label">Mensagem</label>
+          <textarea class="form-control" id="mensagem" rows="4" placeholder="Escreva sua mensagem"></textarea>
+        </div>
+        <button type="submit" class="btn btn-success">Enviar</button>
+      </form>
+    </section>
+  </main>
+
+  <!-- Modal adicionado -->
+  <div class="modal fade" id="modalConfirmacao" tabindex="-1" aria-hidden="true" data-bs-theme="dark">
+    <div class="modal-dialog">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title text-white">Mensagem recebida</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body text-white">
+          Obrigado por entrar em contato! Retornaremos em breve.
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-success" data-bs-dismiss="modal">Fechar</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+
+  <footer class="text-center mt-4">© 2025 Exercício Encontro 11 Valter Rodrigues
+  </footer>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+
+    // Alternar para Dark Mode 
+    document.getElementById("toggleMode").addEventListener("click", function () {
+      document.body.classList.toggle("bg-dark");
+      document.body.classList.toggle("text-white");
+      document.body.classList.toggle("bg-light");
+      document.body.classList.toggle("text-dark");
+      this.textContent = this.textContent === "🌙" ? "☀️" : "🌙";
+    });
+
+    // Modal de contato
+    document.getElementById("formContato").addEventListener("submit", function (e) {
+      e.preventDefault();
+      const modal = new bootstrap.Modal(document.getElementById("modalConfirmacao"));
+      modal.show();
+      this.reset();
+    });
+  </script>
+</body>
+
+</html>
